@@ -2385,6 +2385,9 @@ function getFiltered(){
   if(sort==="az") items.sort((a,b)=>a.name.localeCompare(b.name));
   if(sort==="za") items.sort((a,b)=>b.name.localeCompare(a.name));
   if(sort==="cat") items.sort((a,b)=>a.cat.localeCompare(b.cat));
+  // Productos con badge (new/popular) siempre primero
+  const badgeRank = p => p.badge==="new"?0:p.badge==="popular"?1:2;
+  items.sort((a,b)=>badgeRank(a)-badgeRank(b));
   return items;
 }
 
@@ -2644,7 +2647,7 @@ function saveProduct(){
     const idx = PRODUCTS.findIndex(p=>p.id===editingId);
     if(idx>-1) PRODUCTS[idx]=data;
   } else {
-    PRODUCTS.push(data);
+    PRODUCTS.unshift(data);
   }
   saveData();
   closeProductEditor();
